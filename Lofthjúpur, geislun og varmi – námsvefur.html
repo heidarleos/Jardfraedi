@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="is" data-theme="himinn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lofthjúpur, geislun og varmi – námsvefur</title>
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#eaf3fb;--bgi:none;--card:#fff;--ink:#12263a;--mute:#5a6f84;--ac:#1f6fb2;--acs:#e1eefa;--on:#fff;--bd:#c9dcec;--r:6px;--ff:system-ui,-apple-system,"Segoe UI",sans-serif;--fh:Georgia,"Iowan Old Style",serif;--ok:#1b7f4b;--no:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[data-theme=nott]{--bg:#0d1322;--card:#161e35;--ink:#e4eaff;--mute:#93a0c4;--ac:#7fa6ff;--acs:#202c52;--on:#0d1322;--bd:#2a3659;--r:4px;--fh:system-ui,-apple-system,"Segoe UI",sans-serif;--ok:#5fd493;--no:#ff8a80;color-scheme:dark}
+[data-theme=solarlag]{--bg:#3a1c71;--bgi:linear-gradient(160deg,#3a1c71 0%,#c2447a 55%,#ff9d6c 100%);--card:rgba(255,255,255,.94);--ink:#2b1448;--mute:#6b5588;--ac:#c2185b;--acs:#fde4ef;--on:#fff;--bd:#f0c9db;--r:20px;--ff:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;--fh:ui-rounded,"SF Pro Rounded",system-ui,sans-serif;--ok:#1b7f4b;--no:#b3261e;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg) var(--bgi) fixed;color:var(--ink);font:16px/1.6 var(--ff)}
+.w{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{font:700 clamp(1.5rem,4vw,2.1rem)/1.15 var(--fh);margin:0;color:var(--ink)}
+[data-theme=solarlag] h1,[data-theme=solarlag] .sub{color:#fff}
+.sub{color:var(--mute);margin:2px 0 0;font-size:.95rem}
+.th{display:flex;gap:8px}
+.th button{width:34px;height:34px;border-radius:50%;border:2px solid var(--bd);cursor:pointer;padding:0}
+.th button[aria-pressed=true]{outline:3px solid var(--ac);outline-offset:2px}
+.th [data-t=himinn]{background:linear-gradient(135deg,#eaf3fb 50%,#1f6fb2 50%)}
+.th [data-t=nott]{background:linear-gradient(135deg,#0d1322 50%,#7fa6ff 50%)}
+.th [data-t=solarlag]{background:linear-gradient(135deg,#c2447a 50%,#ff9d6c 50%)}
+.s{width:100%;display:block;font:inherit;padding:12px 14px;border:2px solid var(--bd);border-radius:var(--r);background:var(--card);color:var(--ink)}
+.s:focus,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+nav{display:flex;gap:6px;margin:14px 0 10px;border-bottom:2px solid var(--bd)}
+nav button{font:inherit;font-weight:600;background:none;border:0;padding:10px 16px;color:var(--mute);cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--ac)}
+[data-theme=solarlag] nav{border-color:rgba(255,255,255,.4)}
+[data-theme=solarlag] nav button{color:#ffe6f0}
+[data-theme=solarlag] nav button[aria-selected=true]{color:#fff;border-color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chips button{font:inherit;font-size:.9rem;padding:5px 12px;border-radius:99px;border:1.5px solid var(--bd);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px 18px;margin:0 0 12px}
+.card h3{font:700 1.15rem/1.3 var(--fh);margin:0 0 4px}
+.card p{margin:0}
+.tag{display:inline-block;font-size:.8rem;color:var(--ac);background:var(--acs);border-radius:99px;padding:1px 10px;margin-bottom:6px}
+mark{background:var(--acs);color:var(--ink);box-shadow:inset 0 -2px var(--ac);padding:0 1px}
+.cnt{color:var(--mute);font-size:.9rem;margin:0 0 10px}
+[data-theme=solarlag] .cnt{color:#ffe6f0}
+.btn{font:inherit;font-weight:600;padding:10px 18px;border-radius:var(--r);border:2px solid var(--ac);background:var(--ac);color:var(--on);cursor:pointer}
+.btn.o{background:var(--card);color:var(--ac)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:14px}
+.fc{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:28px;font-size:1.05rem}
+.fc .big{font:700 1.7rem/1.25 var(--fh)}
+.fc small{color:var(--mute);margin-top:14px}
+.opt{display:block;width:100%;text-align:left;font:inherit;margin:8px 0;padding:12px 14px;border-radius:var(--r);border:2px solid var(--bd);background:var(--card);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.ok{border-color:var(--ok);background:var(--acs)}
+.opt.no{border-color:var(--no)}
+.fb{margin:10px 0 0;font-weight:600}
+.pr{height:8px;background:var(--acs);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.pr i{display:block;height:100%;background:var(--ac)}
+.sc{font:700 3rem/1 var(--fh);color:var(--ac)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <div><h1>Lofthjúpur, geislun og varmi</h1><p class="sub">Lærðu, æfðu þig og prófaðu þig á hugtökunum</p></div>
+  <div class="th" role="group" aria-label="Útlit">
+    <button data-t="himinn" title="Himinn (ljóst)" aria-label="Himinn"></button>
+    <button data-t="nott" title="Nótt (dökkt)" aria-label="Nótt"></button>
+    <button data-t="solarlag" title="Sólarlag (litríkt)" aria-label="Sólarlag"></button>
+  </div>
+</header>
+<input class="s" id="q" type="search" placeholder="Leita, t.d. varmi, albedo, óson …" aria-label="Leita að hugtaki" autocomplete="off">
+<nav role="tablist">
+  <button role="tab" data-v="l">Læra</button>
+  <button role="tab" data-v="f">Spjöld</button>
+  <button role="tab" data-v="p">Próf</button>
+</nav>
+<div class="chips" id="chips"></div>
+<main id="m"></main>
+</div>
+<script>
+const C=["Orkujafnvægi jarðar","Sólarorka og lofthjúpur jarðar","Lofthiti"];
+const D=[
+[1,"Samsetning lofthjúpsins","Langmest nitur (N₂), um 78%, og súrefni (O₂), um 21%. Næstum 1% er argon (Ar). Þessar gastegundir eru varanlegar í lofthjúpnum og haldast stöðugar."],
+[1,"Breytilegar gastegundir","Eru í litlu magni, en hlutfall þeirra getur breyst mjög hratt og þær geta haft mikil áhrif. Dæmi: koltvíoxíð (CO₂), metan (CH₄) og óson (O₃)."],
+[1,"Koltvíoxíð (CO₂)","Algengasta gróðurhúsalofttegundin og er að aukast í lofthjúpnum. Ástæðan er aukinn bruni jarðefnaeldsneytis (kol, olía, jarðgas) til orkuframleiðslu (rafmagn og farartæki). Við brunann losnar CO₂ út í andrúmsloftið."],
+[1,"Metan (CH₄)","Mjög öflug gróðurhúsalofttegund sem er einnig að aukast. Ástæðan er kjötframleiðsla, sérstaklega nautakjötsframleiðsla. Nautgripir eru jórturdýr og í meltingarvegi þeirra myndast metan sem þeir losa frá sér."],
+[1,"Óson (O₃)","Þéttleiki ósons er mestur í 20–30 km hæð, í heiðhvolfinu. Það gleypir hættulega UV-geislun. Um 1980 minnkaði ósonlagið vegna mengunar af mannavöldum: CFC (klórflúorkolefni), sem voru t.d. notuð í kælikerfi, sundruðu O₃. Efnin voru bönnuð og ósonlagið er á batavegi."],
+[1,"Svifryk (aerosols)","Örsmáar agnir á föstu formi, svo litlar að aðeins smávegis hreyfing loftsins heldur þeim á lofti. Af mannavöldum: bíldekk, flugeldar, iðnaður (hættulegt heilsunni). Af náttúrunnar hendi: eldgos, sandfok, jarðvegsfok, salt úr sjónum, skógareldar. Svifryk getur kælt lofthjúpinn því það hindrar sólargeislun í að ná yfirborði jarðar."],
+[1,"Hvolfaskipting lofthjúpsins","Lofthjúpnum er skipt í hvolf eftir því hvernig hitastig breytist með hæð. Frá jörð og upp: veðrahvolf, heiðhvolf, miðhvolf og hitahvolf. (Sjá mynd 3.11 á bls. 77.)"],
+[1,"Veðrahvolf (troposphere)","Neðsta hvolfið. Hiti lækkar með hæð því loftþrýstingur lækkar með hæð (hann stafar af þyngd loftsins ofan á). Lofthjúpurinn er langþykkastur hér. Hér er veðrið: vindur, úrkoma og hitabreytingar. Loftið er mjög óstöðugt, uppstreymi og niðurstreymi sífellt í gangi, sem gefur vind. Uppstreymi fylgir úrkoma."],
+[1,"Heiðhvolf (stratosphere)","Hiti hækkar með hæð vegna þess að ósonlagið gleypir UV-geislun frá sólinni. Loftið er mjög stöðugt."],
+[1,"Miðhvolf (mesosphere)","Hiti lækkar með hæð. Kaldast efst, um -100°C. Loftið er mjög þunnt. Nær upp í um 80 km hæð."],
+[1,"Hitahvolf (thermosphere)","Hiti hækkar með hæð. Mjög þunnt loft, stakar gassameindir á flögri og mikil geislun. Efnin gleypa háorkugeislun utan úr geimnum. Efri mörkin ná upp í nokkur hundruð km hæð."],
+[0,"Rafsegulgeislun","Orkubylgjur sem allt efni sendir frá sér. Því heitari sem hlutur er, því orkumeiri geislun sendir hann frá sér. Sólarorkan berst til jarðar með rafsegulbylgjum. Sólin er mjög heitur hlutur og sendir frá sér orkumikla geislun, en jörðin er kaldari og sendir frá sér minni orku."],
+[0,"Rafsegulrófið","Lýsir mismunandi gerðum rafsegulbylgna. Frá orkumestu og niður: gammageislun, röntgengeislun, útfjólublátt ljós (UV), sýnilegt ljós, innrautt ljós, örbylgjur, útvarpsbylgjur."],
+[0,"Bylgjulengd","Vegalengdin milli bylgjutoppa. Því styttri sem bylgjulengdin er, því meiri orka er í geisluninni."],
+[0,"Sveifluvídd","Hálf vegalengd frá bylgjutoppi niður í bylgjudal. Því meiri sem sveifluvíddin er, því meiri styrkur er í geisluninni."],
+[1,"Sólarorka í lofthjúpnum","Sólarorkan kemur sem stuttbylgjugeislun (UV, sýnilegt ljós, innrautt) og nær ekki öll til yfirborðs jarðar. Efni lofthjúpsins geta gleypt hana, endurkastað eða dreift henni."],
+[1,"Gleypni","Þegar efni tekur geislun inn í sig og hitnar. Dæmi: ósonlagið gleypir UV-geislun og efnin efst í hitahvolfinu gleypa háorkugeislun. Dökkt efni hefur meiri gleypni en ljóst (dökk föt hitna meira en ljós). Gróðurhúsalofttegundir gleypa útgeislun (langbylgjur) frá jörðinni, hitna og hita lofthjúpinn."],
+[1,"Endurkast","Þegar rafsegulgeislun skoppar til baka af hlut eða efni. Um 30% af sólarorkunni endurkastast út í geim."],
+[1,"Albedo (endurkastshæfni)","Efni hafa mismunandi hæfileika til að endurkasta sólarorku. Dökkir hlutir hafa lágt albedo, ljósir hátt. Snjór, jöklar og hafís endurkasta orkunni vel. Þegar þeir bráðna kemur dökkt yfirborð (berg, sjór) í ljós sem gleypir mikla orku, og jörðin hlýnar enn meira."],
+[1,"Dreifing","Þegar sólarorka lendir á efnisögnum lofthjúpsins og þær dreifa orkunni í allar áttir. Um 3% sólarorkunnar berast aftur út í geim vegna dreifingar."],
+[1,"Gróðurhúsaáhrif","Sólin sendir stuttbylgjugeislun sem hitar yfirborð jarðar. Jörðin geislar frá sér langbylgjum sem komast ekki allar út úr lofthjúpnum því gróðurhúsalofttegundir (koltvíoxíð, metan, vatnsgufa) gleypa þær. Orkan helst inni í lofthjúpnum. Vegna áhrifa mannsins (bruni kola, olíu og jarðgass, nautgriparækt) aukast gróðurhúsalofttegundir og jörðin hlýnar."],
+[0,"Dagleg inngeislun","Háð lengd dagsbirtunnar (skiptir mestu máli nálægt pólunum þar sem munurinn er mikill) og tíma dagsins. Mest er inngeislunin þegar sólin er hæst á lofti, því þá skín hún á sem minnst flatarmál og orkan dreifist á sem minnsta flötinn."],
+[0,"Árstíðabundin inngeislun","Árstíðir stafa af möndulhalla jarðar. Þessi halli veldur því að norðurhvel og suðurhvel hallast ýmist að sólinni eða frá henni á hringferð jarðar um sólina. Árstíðabundinn munur er mikill við pólana en mun minni við miðbaug."],
+[0,"Möndulhalli","Hallinn á snúningsás jarðar, 23,5°. Hann veldur árstíðunum."],
+[0,"Sumarsólstöður","21.–23. júní. Sólin er hæst á lofti á norðurhveli og skín beint á nyrðri hvarfbaug (23,5°N), þar sem aðfallshorn sólar er 90°."],
+[0,"Vetrarsólstöður","21.–23. desember. Sólin er lægst á lofti á norðurhveli (hæst á suðurhveli) og dagurinn stystur á norðurhveli. Sólin skín beint á syðri hvarfbaug (23,5°S)."],
+[0,"Jafndægur (equinoxes)","Tvisvar á ári, í mars og september, mitt á milli sólstaðanna. Aðstæður eins og ef möndulhalli væri enginn: 12 tímar af myrkri og 12 tímar af sólarljósi alls staðar á jörðinni. Norður- og suðurhvel halla til hliðar við sólina, hvorki að henni né frá. Sólin skín þá beint á miðbaug."],
+[0,"Vorjafndægur","21.–23. mars. Sólin kemur upp á norðurpólnum en sest á suðurpólnum. Pólarnir fá 6 mánuði af sólarljósi og 6 mánuði af myrkri."],
+[0,"Hvarfbaugar","Afmarka svæðið þar sem sólin getur skinið beint á jörðina (23,5°N og S). Svæðið milli þeirra er heitast á jörðinni því orkan dreifist á sem minnst svæði og sólin hitar því sem mest."],
+[0,"Heimskautsbogar","Á 66,5°N og S. Afmarka svæðið þar sem sólin getur skinið allan sólarhringinn eða verið horfin allan sólarhringinn. Pólmegin við þá getur sólin skinið allan sólarhringinn, og því nær pólunum sem farið er, því fleiri eru þeir dagar."],
+[2,"Hiti (hitastig)","Hreyfing sameinda efnis. Því meiri hreyfing, því hærra hitastig. Mælieiningar: °C eða K (kelvin)."],
+[2,"Varmi (heat)","Orka sem streymir milli hluta vegna hitamismunar þeirra. Aukinn varmi eykur hreyfingu sameinda efnis. Varmi lýsir þeirri orku sem þarf til að hita ákveðið magn af efni upp um tiltekið hitastig. Mælieining: J (júl). Varmi getur flætt milli efna og staða."],
+[2,"Varmageislun (radiation)","Þegar varmi flyst með rafsegulgeislun. Sólarorkan flyst til jarðar sem rafsegulgeislun og hitar yfirborð jarðar."],
+[2,"Varmaleiðni (conduction)","Þegar varmi flyst milli efna með beinni snertingu. Loftið næst jörðu hitnar yfir daginn vegna varmaleiðni milli lofts og jarðar. Lofthiti er mældur í 1,2 m hæð frá jörðu."],
+[2,"Varmastreymi (convection)","Þegar varmi flyst með straumefni, hratt í vökvum og gasi. Efnið streymir upp á við vegna eðlisþyngdarmunar: heita loftið niðri við jörð er eðlisléttara en loftið í kring og stígur upp."],
+[2,"Aðstreymi (advection)","Lárétt hreyfing lofts og hafs. Loftmassar færast milli svæða og flytja með sér varma."],
+[2,"Dulvarmi (fasaskiptaorka)","Orkan sem þarf eða losnar þegar efni skiptir um fasa (gas, vökvi, fast efni). Þegar vatn gufar upp þarf orku, uppgufun tekur varma úr umhverfinu. Er ein af leiðum náttúrunnar til að dreifa varma frá hlýjum svæðum til kaldari."],
+[2,"Daglegar hitasveiflur","Kaldast rétt eftir sólarupprás, hlýjast síðdegis, rétt á eftir að sólin er hæst á lofti. Jörðin geislar frá sér allan sólarhringinn og kólnar alla nóttina þar til sólin hitar yfirborðið eftir sólarupprás. Jörðin hitar svo loftið næst sér með varmaleiðni. (Bls. 69.)"],
+[2,"Árstíðabundnar hitasveiflur","Hlýjast í júlí, í kjölfar þess tíma þegar sólin er hæst á lofti. Kaldast í janúar, í kjölfar þess tíma þegar sólin er lægst á lofti. (Bls. 71.)"],
+[2,"Sjávarloftslag (úthafsloftslag)","Hitamunur kaldasta og hlýjasta mánaðar er að meðaltali minni en 18°. Sjórinn dempar hitasveiflur, hann hitar og kælir. Ástæðan er munur á eðlisvarma bergs og vatns. Loft við sjó hitnar minna í mikilli geislun en loft yfir meginlandi. (Bls. 72, mynd 3.7 á bls. 71.)"],
+[2,"Eðlisvarmi","Orkan sem þarf til að hita 1 kg af efni upp um 1°C. Vatn hefur hærri eðlisvarma en berg, þ.e. það þarf meiri orku til að hita vatn en berg."],
+[2,"Varmaflæði (energy transfer)","Hvernig varmi flyst milli efna og staða. Gerist með mismunandi leiðum: varmageislun, varmaleiðni, varmastreymi, aðstreymi og dulvarma."],
+[0,"Staðsetning á breiddargráðu","Svæðin milli hvarfbauganna fá mesta sólarorku til sín. Ástæðan er sú að þar getur sólin skinið beint á jörðina."]
+];
+D.sort((a,b)=>a[0]-b[0]);
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let tab='l',cat=-1,q='',fl=[],fi=0,flipped=false,Q=[],qi=0,sc=0,done=false,wr=[];
+const pool=()=>D.filter(d=>cat<0||d[0]===cat);
+function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll('.th button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));try{localStorage.setItem('theme',t)}catch(e){}}
+function chips(){$('#chips').innerHTML='<span class="cnt" style="margin:0;align-self:center">Veldu hluta:</span>'+['Allt',...C].map((c,i)=>`<button aria-pressed="${cat===i-1}" data-c="${i-1}">${c} (${i?D.filter(d=>d[0]===i-1).length:D.length})</button>`).join('')}
+function match(d){const t=q.toLowerCase(),s=t.length>4?t.slice(0,-1):t;const a=d[1].toLowerCase(),b=d[2].toLowerCase();return a.includes(s)||b.includes(s)}
+function hl(s){if(!q)return s;const t=q.toLowerCase(),k=esc(t.length>4?t.slice(0,-1):t);return s.replace(new RegExp(k,'gi'),m=>`<mark>${m}</mark>`)}
+function learn(){let l=pool();if(q)l=l.filter(match).sort((a,b)=>b[1].toLowerCase().includes(q.toLowerCase().slice(0,-1))-a[1].toLowerCase().includes(q.toLowerCase().slice(0,-1)));
+let h=`<p class="cnt">${q?`${l.length} niðurstöður fyrir „${q.replace(/</g,'&lt;')}“`:`${l.length} hugtök`}</p>`;
+if(!l.length)h+=`<div class="card"><p>Ekkert fannst. Prófaðu styttra leitarorð eða veldu „Allt“ hér fyrir ofan.</p></div>`;
+h+=l.map(d=>`<article class="card"><span class="tag">${C[d[0]]}</span><h3>${hl(d[1])}</h3><p>${hl(d[2])}</p></article>`).join('');return h}
+function cards(){if(!fl.length){fl=sh(pool());fi=0;flipped=false}const d=fl[fi];
+return `<p class="cnt">Spjald ${fi+1} af ${fl.length}. Smelltu á spjaldið til að snúa því.</p>
+<div class="card fc" id="fc" tabindex="0" role="button" aria-label="Snúa spjaldi">${flipped?`<p>${d[2]}</p>`:`<span class="big">${d[1]}</span><small>Hvað veistu um þetta?</small>`}</div>
+<div class="row"><button class="btn o" id="pv">‹ Fyrra</button><button class="btn" id="fp">Snúa</button><button class="btn o" id="nx">Næsta ›</button><button class="btn o" id="rs">Stokka</button></div>`}
+function newQ(){const p=sh(pool()).slice(0,10);Q=p.map(d=>{const same=sh(D.filter(x=>x!==d&&x[0]===d[0])),rest=sh(D.filter(x=>x!==d&&x[0]!==d[0]));
+const o=sh([d,...same.concat(rest).slice(0,3)]);
+const base=d[1].replace(/\s*\(.*\)/,'');const txt=d[2].replace(new RegExp(esc(base),'gi'),'___');return{d,o,txt}});qi=0;sc=0;done=false;wr=[]}
+function quiz(){if(!Q.length)newQ();
+if(qi>=Q.length){return `<div class="card" style="text-align:center"><p class="sc">${sc} / ${Q.length}</p><p>${sc===Q.length?'Fullt hús!':sc>=Q.length*.7?'Vel gert!':'Æfðu þig meira í spjöldunum og reyndu aftur.'}</p>${wr.length?`<p style="text-align:left;margin-top:12px"><b>Æfðu þetta betur:</b> ${wr.join(', ')}</p>`:''}<div class="row"><button class="btn" id="again">Nýtt próf</button></div></div>`}
+const x=Q[qi];return `<div class="pr"><i style="width:${qi/Q.length*100}%"></i></div><p class="cnt">Spurning ${qi+1} af ${Q.length}</p>
+<div class="card"><h3>Hvaða hugtak á við þessa lýsingu?</h3><p>${x.txt}</p></div>
+${x.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[1]}</button>`).join('')}<div id="fb"></div>`}
+function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===tab));chips();
+$('#m').innerHTML=tab==='l'?learn():tab==='f'?cards():quiz()}
+function go(t){tab=t;render()}
+document.addEventListener('click',e=>{const t=e.target.closest('button,#fc');if(!t)return;
+if(t.dataset.t)return setTheme(t.dataset.t);
+if(t.dataset.v)return go(t.dataset.v);
+if(t.dataset.c!==undefined){cat=+t.dataset.c;fl=[];Q=[];return render()}
+if(t.id==='fc'||t.id==='fp'){flipped=!flipped;return render()}
+if(t.id==='nx'){fi=(fi+1)%fl.length;flipped=false;return render()}
+if(t.id==='pv'){fi=(fi-1+fl.length)%fl.length;flipped=false;return render()}
+if(t.id==='rs'){fl=[];return render()}
+if(t.id==='again'){Q=[];return render()}
+if(t.classList.contains('opt')){const x=Q[qi],c=x.o[+t.dataset.i]===x.d;
+document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(x.o[i]===x.d)b.classList.add('ok')});
+if(!c){t.classList.add('no');wr.push(x.d[1].replace(/\s*\(.*\)/,''))}else sc++;
+$('#fb').innerHTML=`<p class="fb" style="color:${c?'var(--ok)':'var(--no)'}">${c?'Rétt!':'Ekki rétt. Rétt svar: '+x.d[1]}</p><div class="row" style="justify-content:flex-start"><button class="btn" id="nq">${qi+1<Q.length?'Næsta spurning':'Sjá niðurstöðu'}</button></div>`;return}
+if(t.id==='nq'){qi++;render()}});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim();if(tab!=='l')tab='l';render()});
+document.addEventListener('keydown',e=>{if(tab!=='f'||e.target.id==='q')return;
+if(e.key==='ArrowRight')$('#nx').click();else if(e.key==='ArrowLeft')$('#pv').click();else if(e.key===' '||e.key==='Enter'){if(e.target.id==='fc'||e.target===document.body){e.preventDefault();$('#fp').click()}}});
+let th='himinn';try{th=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'nott':'himinn')}catch(e){}
+setTheme(th);render();
+</script>
+</body>
+</html>
